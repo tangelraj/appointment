@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Doctor Dashboard</h2>
+
+<table border="1" width="100%">
+    <tr>
+        <th>Name</th>
+        <th>Mobile</th>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+
+    {% for ap in appointments %}
+    <tr>
+        <td>{{ ap.name or ap["name"] }}</td>
+        <td>{{ ap.mobile or ap["mobile"] }}</td>
+        <td>{{ ap.date or ap["date"] }}</td>
+        <td>{{ ap.time or ap["time"] }}</td>
+        <td>{{ ap.status or ap["status"] }}</td>
+        <td>
+            <a href="/update/{{ ap.id }}/approve" class="btn1">Approve</a>
+            <a href="/update/{{ ap.id }}/reject" class="btn2">Reject</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+<a href="/logout">Logout</a>
+{% endblock %}
